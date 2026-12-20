@@ -1,0 +1,186 @@
+{
+  "name": "RSS Digest Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "feedUrls",
+              "value": "https://example.com/feed.xml"
+            },
+            {
+              "name": "digestSubject",
+              "value": "Your RSS Digest"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Set your feeds",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [460, 300],
+      "notes": "Replace feedUrls with your own feed URL(s), one per line. Each line will be read as a separate feed."
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.feedUrls;\nconst urls = raw.split('\\n').map(u => u.trim()).filter(Boolean);\nreturn urls.map(url => ({ json: { url } }));"
+      },
+      "name": "Split feed URLs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "url": "={{$json.url}}",
+        "options": {}
+      },
+      "name": "Read RSS Feed",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "keepOnlySet": true,
+        "values": {
+          "string": [
+            {
+              "name": "id",
+              "value": "={{$json.link}}"
+            },
+            {
+              "name": "title",
+              "value": "={{$json.title}}"
+            },
+            {
+              "name": "link",
+              "value": "={{$json.link}}"
+            },
+            {
+              "name": "summary",
+              "value": "={{$json.contentSnippet || $json.content || ''}}"
+            },
+            {
+              "name": "pubDate",
+              "value": "={{$json.isoDate || $json.pubDate}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Normalize item",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [1120, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "dateTime": [
+            {
+              "value1": "={{$json.pubDate}}",
+              "operation": "after",
+              "value2": "={{$now.minus({hours: 24}).toISO()}}"
+            }
+          ]
+        }
+      },
+      "name": "Only new (last 24h)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1340, 300],
+      "notes": "Keeps only items published since the last run, so you never get duplicates across daily runs."
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map(i => i.json);\nif (items.length === 0) { return []; }\nconst rows = items.map(it => `\n  <div style=\"margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #333\">\n    <a href=\"${it.link}\" style=\"font-size:16px;font-weight:bold;color:#58a6ff;text-decoration:none\">${it.title}</a>\n    <p style=\"color:#c9d1d9;font-size:14px;margin:6px 0 0\">${(it.summary || '').substring(0, 220)}</p>\n  </div>`).join('');\nconst html = `<div style=\"background:#0d1117;padding:24px;font-family:Arial,sans-serif\">\n  <h2 style=\"color:#f0f6fc\">Your RSS Digest</h2>\n  ${rows}\n</div>`;\nreturn [{ json: { html, count: items.length } }];"
+      },
+      "name": "Build HTML digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1560, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{$json.count}}",
+              "operation": "larger",
+              "value2": 0
+            }
+          ]
+        }
+      },
+      "name": "Any new items?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1780, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "you@example.com",
+        "toEmail": "you@example.com",
+        "subject": "={{$('Set your feeds').first().json.digestSubject}}",
+        "html": "={{$json.html}}",
+        "options": {}
+      },
+      "name": "Send Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [2000, 260],
+      "notes": "Connect your email credentials here (Gmail, Outlook, or any SMTP account) through n8n's credential manager."
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [[{ "node": "Set your feeds", "type": "main", "index": 0 }]]
+    },
+    "Set your feeds": {
+      "main": [[{ "node": "Split feed URLs", "type": "main", "index": 0 }]]
+    },
+    "Split feed URLs": {
+      "main": [[{ "node": "Read RSS Feed", "type": "main", "index": 0 }]]
+    },
+    "Read RSS Feed": {
+      "main": [[{ "node": "Normalize item", "type": "main", "index": 0 }]]
+    },
+    "Normalize item": {
+      "main": [[{ "node": "Only new (last 24h)", "type": "main", "index": 0 }]]
+    },
+    "Only new (last 24h)": {
+      "main": [[{ "node": "Build HTML digest", "type": "main", "index": 0 }]]
+    },
+    "Build HTML digest": {
+      "main": [[{ "node": "Any new items?", "type": "main", "index": 0 }]]
+    },
+    "Any new items?": {
+      "main": [[{ "node": "Send Email", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "meta": {
+    "description": "Reads one or more RSS feeds on a schedule and emails a digest of new articles from the last 24 hours."
+  }
+}

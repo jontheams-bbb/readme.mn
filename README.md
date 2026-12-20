@@ -38,6 +38,7 @@ A multilingual platform connecting job seekers and employers, designed around ac
 
 ## Free resources
 
+- **[RSS Digest Automation](./rss-digest-automation/README.md)**: a ready-to-import n8n workflow that emails you a daily digest of new articles from any RSS feed. Free, no code required.
 - **[AI Prompt Toolkit](./ai-prompt-toolkit/README.md)**: reusable prompt templates for summarizing, writing, research, planning and automation. Free to copy and use.
 
 ## Connect
