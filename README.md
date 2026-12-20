@@ -36,6 +36,10 @@ A multilingual platform connecting job seekers and employers, designed around ac
 - Developing Ish Work Hub toward a first working version
 - Deepening my engineering skills: Git, web development, automation tooling
 
+## Free resources
+
+- **[AI Prompt Toolkit](./ai-prompt-toolkit/README.md)**: reusable prompt templates for summarizing, writing, research, planning and automation. Free to copy and use.
+
 ## Connect
 
 Open to collaboration, AI and automation projects, and product feedback. Follow my work or open an issue here on GitHub.
