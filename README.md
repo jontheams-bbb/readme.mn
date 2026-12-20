@@ -1,30 +1,45 @@
-# Hi, I'm Jon Theams
+<p align="center">
+  <img src="./banner.svg" alt="Jon Theams - AI Builder, Automation, Digital Products" width="100%">
+</p>
 
-**AI enthusiast and digital creator, building products with AI, automation and no-code tools.**
+<p align="center">
+  <img src="https://img.shields.io/badge/Generative_AI-0A1F44?style=flat-square&labelColor=05070D&color=1F6FEB" alt="Generative AI">
+  <img src="https://img.shields.io/badge/Prompt_Engineering-0A1F44?style=flat-square&labelColor=05070D&color=1F6FEB" alt="Prompt Engineering">
+  <img src="https://img.shields.io/badge/Workflow_Automation-0A1F44?style=flat-square&labelColor=05070D&color=1F6FEB" alt="Workflow Automation">
+  <img src="https://img.shields.io/badge/No--Code_%2F_Low--Code-0A1F44?style=flat-square&labelColor=05070D&color=1F6FEB" alt="No-Code / Low-Code">
+  <img src="https://img.shields.io/badge/Product_Thinking-0A1F44?style=flat-square&labelColor=05070D&color=1F6FEB" alt="Product Thinking">
+</p>
 
-I turn ideas into working prototypes. Right now I'm focused on practical AI tools and on a multilingual job platform concept.
+## About
 
-## What I'm working on
+I work at the intersection of **generative AI, automation and product development**. I design AI-assisted workflows and turn ideas into working digital products, with a focus on tools that solve practical, real-world problems.
 
-### Ish Work Hub (in progress)
-A multilingual platform that connects job seekers and employers, built around accessibility and practical opportunities.
+## Focus areas
 
-## Tools and skills
+| Area | What I do |
+| --- | --- |
+| **Generative AI** | Applying LLMs and generative tools to content, research and product ideas |
+| **Automation** | Designing no-code and low-code workflows that remove repetitive work |
+| **Product** | Taking an idea from concept to a usable first version |
+| **Web applications** | Prototyping and shipping lightweight web products |
 
-- **AI:** generative AI tools, prompt design, AI-assisted content creation
-- **Automation:** workflow automation, no-code and low-code builders
-- **Web:** web application basics, learning by building small projects
-- **Product:** turning an idea into a simple, usable digital product
+## Featured project
 
-## Currently learning
+### Ish Work Hub
+A multilingual platform connecting job seekers and employers, designed around accessibility and practical opportunities.
 
-- Building small web apps end to end
-- Git and GitHub workflow
-- Shipping projects in public
+**Stage:** early development &nbsp;|&nbsp; **Focus:** multilingual UX, accessibility, matching people with real jobs
 
-## Open to
+## Currently
 
-Collaboration, freelance projects and feedback on my ideas. Feel free to open an issue or follow my work here on GitHub.
+- Building AI-powered workflows and prototypes
+- Developing Ish Work Hub toward a first working version
+- Deepening my engineering skills: Git, web development, automation tooling
 
----
-*Building ideas into reality.*
+## Connect
+
+Open to collaboration, AI and automation projects, and product feedback. Follow my work or open an issue here on GitHub.
+
+<p align="center">
+  <sub>Building useful things with AI.</sub>
+</p>

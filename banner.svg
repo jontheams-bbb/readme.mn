@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-label="Jon Theams - AI Builder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05070d"/>
+      <stop offset="0.55" stop-color="#0a1330"/>
+      <stop offset="1" stop-color="#0d2a66"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.2" r="0.6">
+      <stop offset="0" stop-color="#2f81f7" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#2f81f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#58a6ff"/>
+      <stop offset="1" stop-color="#1f6feb"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#58a6ff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="280" fill="url(#bg)"/>
+  <rect width="1200" height="280" fill="url(#grid)"/>
+  <rect width="1200" height="280" fill="url(#glow)"/>
+
+  <!-- neural network motif -->
+  <g stroke="#58a6ff" stroke-opacity="0.35" stroke-width="1.2" fill="none">
+    <path d="M860 70L960 40L1060 90L1140 50"/>
+    <path d="M860 70L940 140L1040 170L1140 130"/>
+    <path d="M960 40L940 140"/>
+    <path d="M1060 90L1040 170"/>
+    <path d="M940 140L1000 230L1100 215"/>
+    <path d="M1040 170L1100 215L1160 200"/>
+    <path d="M1060 90L1140 130"/>
+  </g>
+  <g fill="#58a6ff">
+    <circle cx="860" cy="70" r="5" fill-opacity="0.9"/>
+    <circle cx="960" cy="40" r="4" fill-opacity="0.7"/>
+    <circle cx="1060" cy="90" r="6" fill-opacity="0.95"/>
+    <circle cx="1140" cy="50" r="4" fill-opacity="0.6"/>
+    <circle cx="940" cy="140" r="6" fill-opacity="0.95"/>
+    <circle cx="1040" cy="170" r="5" fill-opacity="0.8"/>
+    <circle cx="1140" cy="130" r="4" fill-opacity="0.7"/>
+    <circle cx="1000" cy="230" r="4" fill-opacity="0.6"/>
+    <circle cx="1100" cy="215" r="5" fill-opacity="0.8"/>
+    <circle cx="1160" cy="200" r="3" fill-opacity="0.5"/>
+  </g>
+
+  <rect x="70" y="86" width="64" height="4" rx="2" fill="url(#accent)"/>
+  <text x="70" y="154" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="64" font-weight="700" fill="#f0f6fc" letter-spacing="-1">Jon Theams</text>
+  <text x="72" y="196" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="400" fill="#8bb8ff" letter-spacing="3">AI BUILDER  ·  AUTOMATION  ·  DIGITAL PRODUCTS</text>
+  <text x="72" y="232" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#8b98ad">Turning generative AI into working products and workflows</text>
+</svg>
