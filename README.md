@@ -1,41 +1,30 @@
+# Hi, I'm Jon Theams
 
-# 👋 Hi, I'm JON THEAMS
+**AI enthusiast and digital creator, building products with AI, automation and no-code tools.**
 
-### AI Enthusiast | Digital Creator | Aspiring Developer
+I turn ideas into working prototypes. Right now I'm focused on practical AI tools and on a multilingual job platform concept.
 
-Welcome to my GitHub profile! I'm exploring the world of technology, artificial intelligence, automation, and digital product development.
+## What I'm working on
 
-## 🚀 About Me
+### Ish Work Hub (in progress)
+A multilingual platform that connects job seekers and employers, built around accessibility and practical opportunities.
 
-- 🤖 Interested in AI-powered tools and automation
-- 💡 Exploring no-code and low-code development
-- 🌍 Building ideas that connect people and opportunities
-- 🎨 Creating digital content with AI tools
-- 📚 Continuously learning and developing new skills
+## Tools and skills
 
-## 🛠️ Areas of Interest
+- **AI:** generative AI tools, prompt design, AI-assisted content creation
+- **Automation:** workflow automation, no-code and low-code builders
+- **Web:** web application basics, learning by building small projects
+- **Product:** turning an idea into a simple, usable digital product
 
-- Artificial Intelligence & Generative AI
-- Workflow Automation
-- Web Applications
-- Digital Products
-- Creative Technology
+## Currently learning
 
-## 💻 Featured Project
+- Building small web apps end to end
+- Git and GitHub workflow
+- Shipping projects in public
 
-### Ish Work Hub
-An early-stage concept for a multilingual platform connecting job seekers and employers, with a focus on accessibility and practical opportunities.
+## Open to
 
-## 📊 GitHub Statistics
-
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=Jontheams-bbb&show_icons=true&theme=tokyonight&hide_border=true)
-
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Jontheams-bbb&layout=compact&theme=tokyonight&hide_border=true)
-
-## 🎯 My Goal
-
-To combine technology, creativity, and AI to build useful digital products that solve real-world problems.
+Collaboration, freelance projects and feedback on my ideas. Feel free to open an issue or follow my work here on GitHub.
 
 ---
-
-**JON THEAMS** | Building ideas into reality 🚀
+*Building ideas into reality.*
